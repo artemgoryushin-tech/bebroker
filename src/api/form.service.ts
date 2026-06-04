@@ -10,7 +10,7 @@ export interface SubmitErrorValidation {
 }
 
 export interface SubmitData {
-	[k: string]: FormDataEntryValue;
+	[k: string]: FormDataEntryValue | boolean;
 }
 
 export type SubmitResponse = SubmitSuccess | SubmitErrorValidation;

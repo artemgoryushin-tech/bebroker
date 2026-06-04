@@ -1,4 +1,4 @@
-import { formService, type SubmitErrorValidation } from "./form.service";
+import { formService, type SubmitErrorValidation, type SubmitData } from "./form.service";
 
 function addValidationInputErrors(errors: SubmitErrorValidation["errors"], form: HTMLFormElement): void {
 	Object.entries(errors).forEach(([key, message]) => {
@@ -74,7 +74,10 @@ export async function submitForm(
 		Object.entries(addData).forEach(([key, value]) => {
 			formData.append(key, value);
 		});
-		const data = Object.fromEntries(formData.entries());
+		const data: SubmitData = {
+			...Object.fromEntries(formData.entries()),
+			activeCampaignDisable: true,
+		};
 		const response = await formService.submit(data);
 
 		callback.response?.();
