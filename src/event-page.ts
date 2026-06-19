@@ -5,11 +5,6 @@ import { trackLeadSubmit } from "./analytics";
 import { setupPhonePickers } from "./phone-picker";
 import { getCookieByName } from "./utils/cookie";
 
-const EVENT_BOT_URL =
-	(import.meta.env.NEXT_PUBLIC_EVENT_BOT_URL as string | undefined) ||
-	(import.meta.env.VITE_EVENT_BOT_URL as string | undefined) ||
-	"https://t.me/YOUR_BOT_USERNAME?start=bebroker_event";
-
 const body = document.body;
 const header = document.querySelector<HTMLElement>("[data-event-header]");
 const hero = document.querySelector<HTMLElement>(".event-hero");
@@ -24,7 +19,6 @@ const applyClose = document.querySelector<HTMLButtonElement>("[data-apply-close]
 const applyForm = document.querySelector<HTMLFormElement>(".event-apply-form");
 const applyFormStatus = document.querySelector<HTMLElement>("[data-event-form-status]");
 const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-const ctaLinks = document.querySelectorAll<HTMLAnchorElement>("[data-event-cta]");
 const revealElements = document.querySelectorAll<HTMLElement>(".reveal");
 const parallaxItems = document.querySelectorAll<HTMLElement>("[data-parallax]");
 const inlineVideos = document.querySelectorAll<HTMLVideoElement>(".event-moment-media video");
@@ -40,12 +34,6 @@ let lastFocused: HTMLElement | null = null;
 
 body.classList.add("is-enhanced");
 setupPhonePickers();
-
-ctaLinks.forEach((link) => {
-	link.href = EVENT_BOT_URL;
-	link.target = "_blank";
-	link.rel = "noopener noreferrer";
-});
 
 const getStoredAttribution = (): Record<string, string> => {
 	const data: Record<string, string> = {};
@@ -133,8 +121,6 @@ applyForm?.addEventListener("submit", async (event) => {
 
 	const submitButton = applyForm.querySelector<HTMLButtonElement>('[type="submit"]');
 	const payload = buildEventLeadPayload(applyForm);
-	const telegramWindow = window.open("about:blank", "_blank");
-	if (telegramWindow) telegramWindow.opener = null;
 
 	try {
 		applyForm.classList.add("is-loading");
@@ -144,26 +130,18 @@ applyForm?.addEventListener("submit", async (event) => {
 		const response = await formService.submit(payload);
 
 		if ("errors" in response) {
-			telegramWindow?.close();
 			setApplyFormStatus(getValidationMessage(response.errors), "error");
 			return;
 		}
 
-		setApplyFormStatus("Application sent. Opening Telegram...", "success");
+		setApplyFormStatus("Thanks. Your application has been submitted.", "success");
 		trackLeadSubmit("event-form", {
 			utm_source: payload.utm_source,
 			utm_campaign: payload.utm_campaign,
 			role: payload.event_role,
 		});
 		applyForm.reset();
-
-		if (telegramWindow) {
-			telegramWindow.location.href = EVENT_BOT_URL;
-		} else {
-			window.location.href = EVENT_BOT_URL;
-		}
 	} catch (error) {
-		telegramWindow?.close();
 		console.error("Event form submit error", error);
 		setApplyFormStatus("Could not send the application. Please try again.", "error");
 	} finally {
