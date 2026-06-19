@@ -82,6 +82,15 @@ const setApplyFormStatus = (message: string, type: "idle" | "success" | "error" 
 	applyFormStatus.classList.toggle("is-error", type === "error");
 };
 
+const getValidationMessage = (errors: Record<string, string[]>): string => {
+	const [field, messages] = Object.entries(errors)[0] || [];
+	if (!field) return "Please check the form fields and try again.";
+
+	const label = field.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+	const message = messages?.[0] || "Invalid value";
+	return `${label}: ${message}`;
+};
+
 const buildEventLeadPayload = (form: HTMLFormElement): SubmitData => {
 	const formData = new FormData(form);
 	const about = getFormValue(formData, "about");
@@ -97,6 +106,7 @@ const buildEventLeadPayload = (form: HTMLFormElement): SubmitData => {
 
 	return {
 		first_name: getFormValue(formData, "name"),
+		email: getFormValue(formData, "email"),
 		phone,
 		tg: getFormValue(formData, "telegram"),
 		company_name: role,
@@ -110,7 +120,7 @@ const buildEventLeadPayload = (form: HTMLFormElement): SubmitData => {
 		event_experience: experience,
 		lead_source: "bebroker_event",
 		source: "bebroker_event",
-		terms_agree: "1",
+		terms_agree: true,
 		activeCampaignDisable: true,
 		...getStoredAttribution(),
 	};
@@ -135,7 +145,7 @@ applyForm?.addEventListener("submit", async (event) => {
 
 		if ("errors" in response) {
 			telegramWindow?.close();
-			setApplyFormStatus("Please check the form fields and try again.", "error");
+			setApplyFormStatus(getValidationMessage(response.errors), "error");
 			return;
 		}
 
