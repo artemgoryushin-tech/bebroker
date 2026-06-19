@@ -2,6 +2,7 @@ import "./style.css";
 import "./event.css";
 import { formService, type SubmitData } from "./api/form.service";
 import { trackLeadSubmit } from "./analytics";
+import { setupPhonePickers } from "./phone-picker";
 import { getCookieByName } from "./utils/cookie";
 
 const EVENT_BOT_URL =
@@ -38,6 +39,7 @@ const canUseCursorPreview = window.matchMedia("(hover: hover) and (pointer: fine
 let lastFocused: HTMLElement | null = null;
 
 body.classList.add("is-enhanced");
+setupPhonePickers();
 
 ctaLinks.forEach((link) => {
 	link.href = EVENT_BOT_URL;
@@ -86,17 +88,22 @@ const buildEventLeadPayload = (form: HTMLFormElement): SubmitData => {
 	const whyJoin = getFormValue(formData, "why_join");
 	const experience = getFormValue(formData, "experience");
 	const role = getFormValue(formData, "role");
+	const phone = getFormValue(formData, "phone");
+	const shortBio = [
+		`Tell about yourself:\n${about}`,
+		`Why would you like to join:\n${whyJoin}`,
+		`Experience in trading / affiliate market:\n${experience}`,
+	].join("\n\n");
 
 	return {
 		first_name: getFormValue(formData, "name"),
-		phone: getFormValue(formData, "whatsapp"),
+		phone,
 		tg: getFormValue(formData, "telegram"),
 		company_name: role,
-		short_bio: [
-			`Tell about yourself:\n${about}`,
-			`Why would you like to join:\n${whyJoin}`,
-			`Experience in trading / affiliate market:\n${experience}`,
-		].join("\n\n"),
+		current_business: role,
+		why_launch: shortBio,
+		short_bio: shortBio,
+		phone_country: getFormValue(formData, "phone_country"),
 		event_role: role,
 		event_about: about,
 		event_why_join: whyJoin,
@@ -104,6 +111,7 @@ const buildEventLeadPayload = (form: HTMLFormElement): SubmitData => {
 		lead_source: "bebroker_event",
 		source: "bebroker_event",
 		terms_agree: "1",
+		activeCampaignDisable: true,
 		...getStoredAttribution(),
 	};
 };

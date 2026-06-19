@@ -404,12 +404,14 @@
 	opacity: 0.72;
 }
 
-.event-apply-form label {
+.event-apply-form label,
+.event-apply-form__field {
 	display: grid;
 	gap: 8px;
 }
 
-.event-apply-form label > span {
+.event-apply-form label > span,
+.event-apply-form__label {
 	color: var(--event-form-ink);
 	font-size: 12px;
 	font-weight: 900;
@@ -441,6 +443,59 @@
 	border-color: var(--event-blue);
 	background: #fff;
 	box-shadow: 0 0 0 3px rgba(47, 102, 246, 0.14);
+}
+
+.event-apply-form .phone-control {
+	grid-template-columns: minmax(118px, 142px) minmax(0, 1fr);
+	gap: 10px;
+	position: relative;
+}
+
+.event-apply-form .phone-code__button {
+	min-height: 52px;
+	border-color: var(--event-form-line);
+	border-radius: var(--event-radius);
+	background: #fffaf0;
+	color: var(--event-form-ink);
+	font-size: 15px;
+	font-weight: 900;
+}
+
+.event-apply-form .phone-code__button:focus-visible {
+	border-color: var(--event-blue);
+	box-shadow: 0 0 0 3px rgba(47, 102, 246, 0.18);
+}
+
+.event-apply-form .phone-code__flag {
+	font-size: 20px;
+}
+
+.event-apply-form .phone-code__chevron {
+	color: rgba(11, 11, 11, 0.56);
+}
+
+.event-apply-form .phone-code__menu {
+	z-index: 60;
+	border-color: var(--event-form-line);
+	background: #fffaf0;
+	box-shadow: 0 18px 42px rgba(11, 11, 11, 0.14);
+}
+
+.event-apply-form .phone-code__option {
+	color: var(--event-form-ink);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.event-apply-form .phone-code__option:hover,
+.event-apply-form .phone-code__option:focus-visible,
+.event-apply-form .phone-code__option.is-selected {
+	background: rgba(47, 102, 246, 0.1);
+	color: var(--event-form-ink);
+}
+
+.event-apply-form .phone-code__option-dial {
+	color: var(--event-blue);
 }
 
 .event-apply-form input:invalid:not(:placeholder-shown),

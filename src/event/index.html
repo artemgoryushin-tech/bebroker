@@ -98,10 +98,24 @@
           <span>Telegram *</span>
           <input type="text" name="telegram" autocomplete="off" placeholder="@username" required />
         </label>
-        <label>
-          <span>WhatsApp *</span>
-          <input type="tel" name="whatsapp" autocomplete="tel" placeholder="+44 7537 151205" required />
-        </label>
+        <div class="event-apply-form__field">
+          <label class="event-apply-form__label" for="event-whatsapp-local">WhatsApp *</label>
+          <div class="phone-control" data-phone-picker>
+            <div class="phone-code" data-phone-code>
+              <button class="phone-code__button" type="button" data-phone-toggle aria-haspopup="listbox" aria-expanded="false">
+                <span class="phone-code__flag" data-phone-flag aria-hidden="true">🇺🇸</span>
+                <span data-phone-dial>+1</span>
+                <svg class="phone-code__chevron" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill="currentColor" d="M5.5 7.5 10 12l4.5-4.5 1.1 1.1-5.6 5.6-5.6-5.6 1.1-1.1Z"/>
+                </svg>
+              </button>
+              <div class="phone-code__menu" data-phone-menu role="listbox" aria-label="Country calling code"></div>
+            </div>
+            <input id="event-whatsapp-local" name="phone_local" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="7537 151205" required data-phone-input />
+            <input id="event-whatsapp" name="phone" type="hidden" data-phone-full />
+            <input name="phone_country" type="hidden" data-phone-country />
+          </div>
+        </div>
         <label>
           <span>Role *</span>
           <select name="role" required>
@@ -127,7 +141,7 @@
           <textarea name="experience" rows="3" placeholder="Tell us about your traffic, community, product, IB, trading or affiliate background." required></textarea>
         </label>
         <p class="event-apply-form__status" data-event-form-status role="status" aria-live="polite"></p>
-        <button class="event-button event-button--block" type="submit">Continue in Telegram</button>
+        <button class="event-button event-button--block" type="submit">Submit</button>
         <small>All fields are required. Final application is handled in Telegram.</small>
       </form>
     </div>
