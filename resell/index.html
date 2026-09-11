@@ -5237,6 +5237,13 @@
           animation: none;
         }
       }
+      /* Thai vowels and tone marks need more room than the Latin headline rhythm. */
+      html[lang="th"] .hero h1,
+      html[lang="th"] h2,
+      html[lang="th"] h3 {
+        line-height: 1.4;
+        letter-spacing: normal;
+      }
     </style>
   </head>
 
@@ -5262,21 +5269,21 @@
             <img src="./assets/resource/lp/light-brokerage/bebroker-logo.svg" alt="BeBroker" width="162" height="24" />
           </a>
 
-          <nav class="nav nav--grow" aria-label="Main">
+          <nav class="nav nav--grow" aria-label="{{resell_nav_label}}">
             <a href="#features">{{resell_nav_features}}</a>
             <a href="#categories-heading">{{resell_nav_about}}</a>
             <a href="#how-it-works">{{resell_nav_how_it_works}}</a>
-            <a href="#faq">FAQ</a>
+            <a href="#faq">{{nav_faq}}</a>
           </nav>
 
           <div class="topbar-grow__actions">
             <details class="language-menu">
-              <summary class="translate-action" aria-label="Choose language" title="Choose language">
+              <summary class="translate-action" aria-label="{{resell_choose_language}}" title="{{resell_choose_language}}">
                 <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm6.7 8h-3.1a14.6 14.6 0 0 0-1.1-5 7.04 7.04 0 0 1 4.2 5ZM12 5.1c.6.9 1.3 2.8 1.5 5.9h-3c.2-3.1.9-5 1.5-5.9ZM5.3 13h3.1c.1 1.9.5 3.6 1.1 5a7.04 7.04 0 0 1-4.2-5Zm3.1-2H5.3a7.04 7.04 0 0 1 4.2-5 14.6 14.6 0 0 0-1.1 5Zm3.6 7.9c-.6-.9-1.3-2.8-1.5-5.9h3c-.2 3.1-.9 5-1.5 5.9Zm1.9-.9c.6-1.4 1-3.1 1.1-5h3.1a7.04 7.04 0 0 1-4.2 5Z"/>
                 </svg>
               </summary>
-              <div class="language-menu__dropdown" role="menu" aria-label="Available languages">
+              <div class="language-menu__dropdown" role="menu" aria-label="{{resell_available_languages}}">
                 <a href="https://bebroker.io/resell" role="menuitem">English <span class="language-menu__code">EN</span></a>
                 <a href="https://bebroker.io/br/resell" role="menuitem">Português BR <span class="language-menu__code">BR</span></a>
                 <a href="https://bebroker.io/es/resell" role="menuitem">Español <span class="language-menu__code">ES</span></a>
@@ -5547,7 +5554,7 @@
         </div>
       </section>
 
-      <section class="ga-bento reveal" id="resell-bento" aria-label="Product insights bento grid">
+      <section class="ga-bento reveal" id="resell-bento" aria-label="{{resell_bento_label}}">
         <div class="container">
           <div class="ga-bento-grid stagger">
             <div class="ga-bento-col">
@@ -5612,7 +5619,7 @@
               <article class="ga-bento-card ga-bento-balance-card">
                 <div class="ga-bento-visual">
                   <div class="ga-bento-balance__chart-wrap">
-                    <div class="ga-bento-balance__days"><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span></div>
+                    <div class="ga-bento-balance__days"><span>{{resell_day_mon}}</span><span>{{resell_day_tue}}</span><span>{{resell_day_wed}}</span><span>{{resell_day_thu}}</span><span>{{resell_day_fri}}</span><span>{{resell_day_sat}}</span><span>{{resell_day_sun}}</span></div>
                     <div class="ga-bento-balance__chart" aria-hidden="true">
                       <svg viewBox="0 0 620 170" preserveAspectRatio="none">
                         <defs>
@@ -5654,13 +5661,13 @@
                     <div class="pv-stream">
                       <div class="pv-stream__row" style="--dur:40s;">
                         <div class="pv-stream__track">
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Brand briefs</span><span class="pv-chip__delta pv-chip__delta--up">+12.4%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_brand_briefs}}</span><span class="pv-chip__delta pv-chip__delta--up">+12.4%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">LTV</span><span class="pv-chip__delta pv-chip__delta--down">-3.1%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">FTDs</span><span class="pv-chip__delta pv-chip__delta--up">+6.7%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">ARPU</span><span class="pv-chip__delta pv-chip__delta--down">-2.2%</span></span>
                         </div>
                         <div class="pv-stream__track" aria-hidden="true">
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Brand briefs</span><span class="pv-chip__delta pv-chip__delta--up">+12.4%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_brand_briefs}}</span><span class="pv-chip__delta pv-chip__delta--up">+12.4%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">LTV</span><span class="pv-chip__delta pv-chip__delta--down">-3.1%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">FTDs</span><span class="pv-chip__delta pv-chip__delta--up">+6.7%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">ARPU</span><span class="pv-chip__delta pv-chip__delta--down">-2.2%</span></span>
@@ -5668,16 +5675,16 @@
                       </div>
                       <div class="pv-stream__row pv-stream__row--reverse" style="--dur:34s;">
                         <div class="pv-stream__track">
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">Conversion</span><span class="pv-chip__delta pv-chip__delta--down">-1.9%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Clicks</span><span class="pv-chip__delta pv-chip__delta--up">+14.8%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Views</span><span class="pv-chip__delta pv-chip__delta--up">+9.3%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">Withdraws</span><span class="pv-chip__delta pv-chip__delta--down">-5.6%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">{{resell_metric_conversion}}</span><span class="pv-chip__delta pv-chip__delta--down">-1.9%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_clicks}}</span><span class="pv-chip__delta pv-chip__delta--up">+14.8%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_views}}</span><span class="pv-chip__delta pv-chip__delta--up">+9.3%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">{{resell_metric_withdrawals}}</span><span class="pv-chip__delta pv-chip__delta--down">-5.6%</span></span>
                         </div>
                         <div class="pv-stream__track" aria-hidden="true">
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">Conversion</span><span class="pv-chip__delta pv-chip__delta--down">-1.9%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Clicks</span><span class="pv-chip__delta pv-chip__delta--up">+14.8%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Views</span><span class="pv-chip__delta pv-chip__delta--up">+9.3%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">Withdraws</span><span class="pv-chip__delta pv-chip__delta--down">-5.6%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">{{resell_metric_conversion}}</span><span class="pv-chip__delta pv-chip__delta--down">-1.9%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_clicks}}</span><span class="pv-chip__delta pv-chip__delta--up">+14.8%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_views}}</span><span class="pv-chip__delta pv-chip__delta--up">+9.3%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">{{resell_metric_withdrawals}}</span><span class="pv-chip__delta pv-chip__delta--down">-5.6%</span></span>
                         </div>
                       </div>
                       <div class="pv-stream__row" style="--dur:37s;">
@@ -5696,16 +5703,16 @@
                       </div>
                       <div class="pv-stream__row pv-stream__row--reverse" style="--dur:31s;">
                         <div class="pv-stream__track">
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Brand briefs</span><span class="pv-chip__delta pv-chip__delta--up">+12.4%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">Withdraws</span><span class="pv-chip__delta pv-chip__delta--down">-5.6%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_brand_briefs}}</span><span class="pv-chip__delta pv-chip__delta--up">+12.4%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">{{resell_metric_withdrawals}}</span><span class="pv-chip__delta pv-chip__delta--down">-5.6%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">LTV</span><span class="pv-chip__delta pv-chip__delta--down">-3.1%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Views</span><span class="pv-chip__delta pv-chip__delta--up">+9.3%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_views}}</span><span class="pv-chip__delta pv-chip__delta--up">+9.3%</span></span>
                         </div>
                         <div class="pv-stream__track" aria-hidden="true">
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Brand briefs</span><span class="pv-chip__delta pv-chip__delta--up">+12.4%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">Withdraws</span><span class="pv-chip__delta pv-chip__delta--down">-5.6%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_brand_briefs}}</span><span class="pv-chip__delta pv-chip__delta--up">+12.4%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">{{resell_metric_withdrawals}}</span><span class="pv-chip__delta pv-chip__delta--down">-5.6%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">LTV</span><span class="pv-chip__delta pv-chip__delta--down">-3.1%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Views</span><span class="pv-chip__delta pv-chip__delta--up">+9.3%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_views}}</span><span class="pv-chip__delta pv-chip__delta--up">+9.3%</span></span>
                         </div>
                       </div>
                       <div class="pv-stream__row" style="--dur:44s;">
@@ -5713,13 +5720,13 @@
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">PNL</span><span class="pv-chip__delta pv-chip__delta--down">-7.2%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">GGR</span><span class="pv-chip__delta pv-chip__delta--down">-6.1%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--flat"></span><span class="pv-chip__label">CAC</span><span class="pv-chip__delta pv-chip__delta--flat">+4.7%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Clicks</span><span class="pv-chip__delta pv-chip__delta--up">+14.8%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_clicks}}</span><span class="pv-chip__delta pv-chip__delta--up">+14.8%</span></span>
                         </div>
                         <div class="pv-stream__track" aria-hidden="true">
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">PNL</span><span class="pv-chip__delta pv-chip__delta--down">-7.2%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--down"></span><span class="pv-chip__label">GGR</span><span class="pv-chip__delta pv-chip__delta--down">-6.1%</span></span>
                           <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--flat"></span><span class="pv-chip__label">CAC</span><span class="pv-chip__delta pv-chip__delta--flat">+4.7%</span></span>
-                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">Clicks</span><span class="pv-chip__delta pv-chip__delta--up">+14.8%</span></span>
+                          <span class="pv-chip"><span class="pv-chip__dot pv-chip__dot--up"></span><span class="pv-chip__label">{{resell_metric_clicks}}</span><span class="pv-chip__delta pv-chip__delta--up">+14.8%</span></span>
                         </div>
                       </div>
                     </div>
@@ -5737,16 +5744,16 @@
                   <div class="ga-bento-convert__lane ga-bento-convert__lane--top">
                     <div class="ga-bento-convert__rail">
                       <div class="ga-bento-convert__stack">
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" alt="Brand brief user"></span><span class="ga-bento-convert__txt"><strong>Brand brief</strong><span>12 Nov '25</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png" alt="Brand brief user"></span><span class="ga-bento-convert__txt"><strong>Brand brief</strong><span>28 Oct '25</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" alt="Brand brief user"></span><span class="ga-bento-convert__txt"><strong>Brand brief</strong><span>19 Nov '25</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-4.png" alt="Brand brief user"></span><span class="ga-bento-convert__txt"><strong>Brand brief</strong><span>03 Dec '25</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" alt=""></span><span class="ga-bento-convert__txt"><strong>{{resell_brand_brief}}</strong><span>{{resell_demo_date_1}}</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png" alt=""></span><span class="ga-bento-convert__txt"><strong>{{resell_brand_brief}}</strong><span>{{resell_demo_date_2}}</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" alt=""></span><span class="ga-bento-convert__txt"><strong>{{resell_brand_brief}}</strong><span>{{resell_demo_date_3}}</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-4.png" alt=""></span><span class="ga-bento-convert__txt"><strong>{{resell_brand_brief}}</strong><span>{{resell_demo_date_4}}</span></span></div>
                       </div>
                       <div class="ga-bento-convert__stack" aria-hidden="true">
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" alt=""></span><span class="ga-bento-convert__txt"><strong>Brand brief</strong><span>12 Nov '25</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png" alt=""></span><span class="ga-bento-convert__txt"><strong>Brand brief</strong><span>28 Oct '25</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" alt=""></span><span class="ga-bento-convert__txt"><strong>Brand brief</strong><span>19 Nov '25</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-4.png" alt=""></span><span class="ga-bento-convert__txt"><strong>Brand brief</strong><span>03 Dec '25</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" alt=""></span><span class="ga-bento-convert__txt"><strong>{{resell_brand_brief}}</strong><span>{{resell_demo_date_1}}</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png" alt=""></span><span class="ga-bento-convert__txt"><strong>{{resell_brand_brief}}</strong><span>{{resell_demo_date_2}}</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png" alt=""></span><span class="ga-bento-convert__txt"><strong>{{resell_brand_brief}}</strong><span>{{resell_demo_date_3}}</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__avatar"><img src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-4.png" alt=""></span><span class="ga-bento-convert__txt"><strong>{{resell_brand_brief}}</strong><span>{{resell_demo_date_4}}</span></span></div>
                       </div>
                     </div>
                   </div>
@@ -5756,16 +5763,16 @@
                   <div class="ga-bento-convert__lane ga-bento-convert__lane--bottom">
                     <div class="ga-bento-convert__rail">
                       <div class="ga-bento-convert__stack">
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>Shared cashier</strong><span>$149</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>Shared cashier</strong><span>$89</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>Shared cashier</strong><span>$279</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>Shared cashier</strong><span>$325</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>{{resell_shared_cashier}}</strong><span>$149</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>{{resell_shared_cashier}}</strong><span>$89</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>{{resell_shared_cashier}}</strong><span>$279</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>{{resell_shared_cashier}}</strong><span>$325</span></span></div>
                       </div>
                       <div class="ga-bento-convert__stack" aria-hidden="true">
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>Shared cashier</strong><span>$149</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>Shared cashier</strong><span>$89</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>Shared cashier</strong><span>$279</span></span></div>
-                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>Shared cashier</strong><span>$325</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>{{resell_shared_cashier}}</strong><span>$149</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>{{resell_shared_cashier}}</strong><span>$89</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>{{resell_shared_cashier}}</strong><span>$279</span></span></div>
+                        <div class="ga-bento-convert__item"><span class="ga-bento-convert__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ga-bento-convert__txt"><strong>{{resell_shared_cashier}}</strong><span>$325</span></span></div>
                       </div>
                     </div>
                   </div>
@@ -5810,7 +5817,7 @@
               <h3 class="feat-bento__title">{{resell_feature_1_title}}</h3>
               <p class="feat-bento__text">{{resell_feature_1_text}}</p>
               <div class="feat-bento__phone">
-                <img src="./assets/resource/lp/light-brokerage/iphone-17-pro-max.svg" alt="Trading platform on mobile" loading="lazy" decoding="async" />
+                <img src="./assets/resource/lp/light-brokerage/iphone-17-pro-max.svg" alt="{{resell_mobile_platform_alt}}" loading="lazy" decoding="async" />
               </div>
             </article>
 
@@ -5868,27 +5875,27 @@
                 <div class="feat-bento__devices">
                   <span class="feat-bento__device-tag">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="1" width="12" height="14" rx="1.5"/><line x1="6" y1="12.5" x2="10" y2="12.5"/></svg>
-                    Mobile
+                    {{resell_device_mobile}}
                   </span>
                   <span class="feat-bento__device-tag">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="14" height="10" rx="1.5"/><line x1="5" y1="14" x2="11" y2="14"/><line x1="8" y1="12" x2="8" y2="14"/></svg>
-                    Desktop
+                    {{resell_device_desktop}}
                   </span>
                   <span class="feat-bento__device-tag">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><line x1="5" y1="14" x2="11" y2="14"/></svg>
-                    GEOs
+                    {{resell_device_geos}}
                   </span>
                 </div>
               </div>
               <div class="feat-bento__screen">
-                <img src="./assets/resource/lp/light-brokerage/group-59596.svg" alt="Trading platform on desktop and tablet" loading="lazy" decoding="async" />
+                <img src="./assets/resource/lp/light-brokerage/group-59596.svg" alt="{{resell_desktop_platform_alt}}" loading="lazy" decoding="async" />
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="how-it-works" class="ga-steps reveal" aria-label="Reseller launch steps">
+      <section id="how-it-works" class="ga-steps reveal" aria-label="{{resell_steps_label}}">
         <div class="container">
           <div class="ga-steps__head">
             <h2 class="section-title">{{resell_steps_title}}</h2>
@@ -6091,7 +6098,7 @@
                             <path fill="currentColor" d="M5.5 7.5 10 12l4.5-4.5 1.1 1.1-5.6 5.6-5.6-5.6 1.1-1.1Z"/>
                           </svg>
                         </button>
-                        <div class="phone-code__menu" data-phone-menu role="listbox" aria-label="Country calling code"></div>
+                        <div class="phone-code__menu" data-phone-menu role="listbox" aria-label="{{resell_country_code_label}}"></div>
                       </div>
                       <input id="modal-phone-local" name="phone_local" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="{{resell_form_phone_placeholder}}" required data-phone-input />
                       <input id="modal-phone" name="phone" type="hidden" data-phone-full />
@@ -6198,6 +6205,15 @@
           { iso: 'RU', flag: '🇷🇺', name: 'Russia', dial: '+7' },
           { iso: 'KZ', flag: '🇰🇿', name: 'Kazakhstan', dial: '+7' },
         ];
+
+        const pageLanguage = document.documentElement.lang || 'en';
+        const locale = { br: 'pt-BR', tl: 'fil' }[pageLanguage] || pageLanguage;
+        if (typeof Intl.DisplayNames === 'function') {
+          const regionNames = new Intl.DisplayNames([locale], { type: 'region' });
+          countries.forEach((country) => {
+            country.name = regionNames.of(country.iso) || country.name;
+          });
+        }
 
         const pathLanguageMap = {
           br: 'BR',

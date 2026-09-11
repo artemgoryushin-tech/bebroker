@@ -4869,12 +4869,12 @@
 
           <div class="topbar-grow__actions">
             <details class="language-menu">
-              <summary class="translate-action" aria-label="Choose language" title="Choose language">
+              <summary class="translate-action" aria-label="{{common_choose_language}}" title="{{common_choose_language}}">
                 <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm6.7 8h-3.1a14.6 14.6 0 0 0-1.1-5 7.04 7.04 0 0 1 4.2 5ZM12 5.1c.6.9 1.3 2.8 1.5 5.9h-3c.2-3.1.9-5 1.5-5.9ZM5.3 13h3.1c.1 1.9.5 3.6 1.1 5a7.04 7.04 0 0 1-4.2-5Zm3.1-2H5.3a7.04 7.04 0 0 1 4.2-5 14.6 14.6 0 0 0-1.1 5Zm3.6 7.9c-.6-.9-1.3-2.8-1.5-5.9h3c-.2 3.1-.9 5-1.5 5.9Zm1.9-.9c.6-1.4 1-3.1 1.1-5h3.1a7.04 7.04 0 0 1-4.2 5Z"/>
                 </svg>
               </summary>
-              <div class="language-menu__dropdown" role="menu" aria-label="Available languages">
+              <div class="language-menu__dropdown" role="menu" aria-label="{{common_available_languages}}">
                 <a href="https://bebroker.io/giveaway" role="menuitem">English <span class="language-menu__code">EN</span></a>
                 <a href="https://bebroker.io/br/giveaway" role="menuitem">Português BR <span class="language-menu__code">BR</span></a>
                 <a href="https://bebroker.io/es/giveaway" role="menuitem">Español <span class="language-menu__code">ES</span></a>
@@ -4936,7 +4936,7 @@
           <div class="hero-grow__content">
             <h1 class="hero-grow__headline">
               <span>{{giveaway_ready_to_own}}</span>
-              <span>A <span class="hero-grow__hl">{{giveaway_brokerage}}</span>?</span>
+              <span>{{giveaway_brokerage_question_prefix}} <span class="hero-grow__hl">{{giveaway_brokerage}}</span>{{giveaway_brokerage_question_suffix}}</span>
               <span>{{giveaway_enter_the}} <span class="hero-grow__hl">{{giveaway_giveaway}}</span></span>
             </h1>
 
@@ -4997,7 +4997,7 @@
                   <span class="giveaway-offer__arrow" aria-hidden="true">→</span>
                   <span class="giveaway-offer__new">$0</span>
                 </p>
-                <p class="giveaway-offer__countdown">{{giveaway_ends_in}} <span id="giveawayCountdown" class="giveaway-offer__timer">{{giveaway_d_h_m_s}}</span></p>
+                <p class="giveaway-offer__countdown">{{giveaway_ends_in}} <span id="giveawayCountdown" class="giveaway-offer__timer" data-day-label="{{giveaway_countdown_day_label}}" data-hour-label="{{giveaway_countdown_hour_label}}" data-minute-label="{{giveaway_countdown_minute_label}}" data-second-label="{{giveaway_countdown_second_label}}">{{giveaway_d_h_m_s}}</span></p>
                 <p class="giveaway-offer__date">{{giveaway_giveaway_ends_on_april_30}}</p>
               </div>
             </div>
@@ -5039,7 +5039,7 @@
         </div>
       </section>
 
-      <section class="ga-bento reveal" aria-label="Product insights bento grid">
+      <section class="ga-bento reveal" aria-label="{{giveaway_bento_label}}">
         <div class="container">
           <div class="ga-bento-grid stagger">
             <div class="ga-bento-col">
@@ -5104,7 +5104,7 @@
               <article class="ga-bento-card ga-bento-balance-card">
                 <div class="ga-bento-visual">
                   <div class="ga-bento-balance__chart-wrap">
-                    <div class="ga-bento-balance__days"><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span></div>
+                    <div class="ga-bento-balance__days"><span>{{resell_day_mon}}</span><span>{{resell_day_tue}}</span><span>{{resell_day_wed}}</span><span>{{resell_day_thu}}</span><span>{{resell_day_fri}}</span><span>{{resell_day_sat}}</span><span>{{resell_day_sun}}</span></div>
                     <div class="ga-bento-balance__chart" aria-hidden="true">
                       <svg viewBox="0 0 620 170" preserveAspectRatio="none">
                         <defs>
@@ -5286,7 +5286,7 @@
               <h3 class="feat-bento__title">{{giveaway_clean}}<br>{{giveaway_design}}</h3>
               <p class="feat-bento__text">{{giveaway_a_lightweight_interface_designed_to_redu}}</p>
               <div class="feat-bento__phone">
-                <img src="./assets/resource/lp/light-brokerage/iphone-17-pro-max.svg" alt="Trading platform on mobile" loading="lazy" decoding="async" />
+                <img src="./assets/resource/lp/light-brokerage/iphone-17-pro-max.svg" alt="{{common_mobile_platform_alt}}" loading="lazy" decoding="async" />
               </div>
             </article>
 
@@ -5357,14 +5357,14 @@
                 </div>
               </div>
               <div class="feat-bento__screen">
-                <img src="./assets/resource/lp/light-brokerage/group-59596.svg" alt="Trading platform on desktop and tablet" loading="lazy" decoding="async" />
+                <img src="./assets/resource/lp/light-brokerage/group-59596.svg" alt="{{common_desktop_platform_alt}}" loading="lazy" decoding="async" />
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="how-it-works" class="ga-steps reveal" aria-label="{{giveaway_giveaway}} application steps">
+      <section id="how-it-works" class="ga-steps reveal" aria-label="{{giveaway_application_steps_label}}">
         <div class="container">
           <div class="ga-steps__head">
             <h2 class="section-title">{{giveaway_how_the_giveaway_works}}</h2>
@@ -5938,7 +5938,11 @@
           const minutes = Math.floor((totalSeconds % 3600) / 60);
           const seconds = totalSeconds % 60;
 
-          el.textContent = `${days}d ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+          const dayLabel = el.dataset.dayLabel || 'd';
+          const hourLabel = el.dataset.hourLabel || 'h';
+          const minuteLabel = el.dataset.minuteLabel || 'm';
+          const secondLabel = el.dataset.secondLabel || 's';
+          el.textContent = `${days}${dayLabel} ${String(hours).padStart(2, '0')}${hourLabel} ${String(minutes).padStart(2, '0')}${minuteLabel} ${String(seconds).padStart(2, '0')}${secondLabel}`;
         }
 
         updateCountdown();
@@ -6036,7 +6040,11 @@
           const h = Math.floor((total % 86400) / 3600);
           const m = Math.floor((total % 3600) / 60);
           const s = total % 60;
-          el.textContent = `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+          const dayLabel = el.dataset.dayLabel || 'd';
+          const hourLabel = el.dataset.hourLabel || 'h';
+          const minuteLabel = el.dataset.minuteLabel || 'm';
+          const secondLabel = el.dataset.secondLabel || 's';
+          el.textContent = `${d}${dayLabel} ${String(h).padStart(2, '0')}${hourLabel} ${String(m).padStart(2, '0')}${minuteLabel} ${String(s).padStart(2, '0')}${secondLabel}`;
         }
 
         tick();
