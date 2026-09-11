@@ -5,40 +5,46 @@ import path from "path";
 import { browserslistToTargets } from "lightningcss";
 
 function copyStaticLandingPages(staticDirs: string[]): Plugin {
-  let rootDir = process.cwd();
-  let outDir = path.resolve(rootDir, "dist");
+  const workspaceRoot = process.cwd();
+  let outDir = path.resolve(workspaceRoot, "dist");
+
+  const resolveStaticFile = (pathname: string) => {
+    for (const dir of staticDirs) {
+      if (pathname !== `/${dir}` && !pathname.startsWith(`/${dir}/`)) {
+        continue;
+      }
+
+      const normalizedPath = pathname.endsWith("/") && pathname.length > 1
+        ? pathname.slice(0, -1)
+        : pathname;
+      const relativePath = normalizedPath.slice(1);
+      const candidate = path.extname(normalizedPath)
+        ? path.resolve(workspaceRoot, relativePath)
+        : path.resolve(workspaceRoot, relativePath, "index.html");
+
+      if (fs.existsSync(candidate)) {
+        return candidate;
+      }
+    }
+
+    return null;
+  };
 
   return {
     name: "copy-static-landing-pages",
 
     configResolved(config) {
-      rootDir = config.root;
-      outDir = path.resolve(config.root, config.build.outDir || "dist");
+      outDir = path.resolve(workspaceRoot, config.build.outDir || "dist");
     },
 
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const rawUrl = req.url || "/";
         const [pathname, search = ""] = rawUrl.split("?");
+        const candidate = resolveStaticFile(pathname);
 
-        if (!pathname || path.extname(pathname)) {
-          next();
-          return;
-        }
-
-        for (const dir of staticDirs) {
-          if (pathname !== `/${dir}` && !pathname.startsWith(`/${dir}/`)) {
-            continue;
-          }
-
-          const normalizedPath = pathname.endsWith("/") && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
-          const candidate = path.resolve(rootDir, normalizedPath.slice(1), "index.html");
-
-          if (fs.existsSync(candidate)) {
-            req.url = `${normalizedPath}/index.html${search ? `?${search}` : ""}`;
-          }
-
-          break;
+        if (candidate) {
+          req.url = `/@fs${candidate}${search ? `?${search}` : ""}`;
         }
 
         next();
@@ -47,7 +53,7 @@ function copyStaticLandingPages(staticDirs: string[]): Plugin {
 
     closeBundle() {
       for (const dir of staticDirs) {
-        const sourceDir = path.resolve(rootDir, dir);
+        const sourceDir = path.resolve(workspaceRoot, dir);
         const targetDir = path.resolve(outDir, dir);
 
         if (!fs.existsSync(sourceDir)) {
@@ -57,8 +63,31 @@ function copyStaticLandingPages(staticDirs: string[]): Plugin {
         fs.cpSync(sourceDir, targetDir, {
           recursive: true,
           force: true,
+          filter: (source) => {
+            const relativePath = path.relative(sourceDir, source);
+            return path.basename(source) !== "index.html";
+          },
         });
       }
+    },
+  };
+}
+
+function eventPageRoutes(): Plugin {
+  return {
+    name: "event-page-routes",
+
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const rawUrl = req.url || "/";
+        const [pathname, search = ""] = rawUrl.split("?");
+
+        if (pathname === "/event") {
+          req.url = `/event/index.html${search ? `?${search}` : ""}`;
+        }
+
+        next();
+      });
     },
   };
 }
@@ -91,11 +120,12 @@ function i18nPages(): Plugin {
   const applyTranslations = (
     html: string,
     translations: Record<string, string> | undefined,
+    fallbackTranslations: Record<string, string> | undefined,
     fallbackLang: string,
   ) => {
-    if (!translations) return html.replaceAll("{{lang}}", fallbackLang);
+    if (!translations && !fallbackTranslations) return html.replaceAll("{{lang}}", fallbackLang);
     let result = html;
-    const mergedTranslations = { lang: fallbackLang, ...translations };
+    const mergedTranslations = { lang: fallbackLang, ...fallbackTranslations, ...translations };
     for (const key in mergedTranslations) {
       if (Object.prototype.hasOwnProperty.call(mergedTranslations, key)) {
         result = result.replaceAll(`{{${key}}}`, String(mergedTranslations[key]));
@@ -103,11 +133,6 @@ function i18nPages(): Plugin {
     }
     return result;
   };
-
-  const rewriteLocalizedAssetPaths = (html: string) =>
-    html
-      .replaceAll('href="./assets/', 'href="../assets/')
-      .replaceAll('src="./assets/', 'src="../assets/');
 
   const resolveLangFromUrl = (url: string | undefined): string => {
     if (!url) return defaultLang;
@@ -137,11 +162,62 @@ function i18nPages(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const url = req.url || "/";
+        const [requestPathname] = url.split("?");
+        const localizedResellPageMatch = requestPathname.match(
+          /^\/([a-z]{2})\/(resell(?:\/(?:privacy-policy|terms-and-conditions))?)(?:\/index\.html|\/)?$/i,
+        );
+        const isDefaultResellRoute = /^\/resell(?:\/index\.html|\/)?$/i.test(requestPathname);
+
+        if (localizedResellPageMatch || isDefaultResellRoute) {
+          const lang = localizedResellPageMatch ? localizedResellPageMatch[1].toLowerCase() : defaultLang;
+          const pageRoute = localizedResellPageMatch ? localizedResellPageMatch[2] : "resell";
+          const locales = loadLocales();
+          const translations = locales[lang] || locales[defaultLang];
+          const sourcePath = path.resolve(rootDir, pageRoute, "index.html");
+
+          if (fs.existsSync(sourcePath)) {
+            let result = applyTranslations(
+              fs.readFileSync(sourcePath, "utf-8"),
+              translations,
+              locales[defaultLang],
+              lang,
+            );
+
+            _res.statusCode = 200;
+            _res.setHeader("Content-Type", "text/html; charset=utf-8");
+            _res.end(result);
+            return;
+          }
+        }
+
         const match = url.match(/^\/([a-z]{2})(\/|$)/i);
 
         if (match) {
           const lang = match[1].toLowerCase();
-          req.url = `/index.html?__lang=${lang}`;
+
+          const [pathname, search = ""] = url.split("?");
+          const rest = pathname.slice(match[0].length).replace(/^\/+/, "");
+
+          let htmlPath: string | null = null;
+          if (!rest || rest === "index.html") {
+            htmlPath = "/index.html";
+          } else if (rest.startsWith("giveaway")) {
+            htmlPath = "/giveaway/index.html";
+          } else if (rest.startsWith("resell/privacy-policy")) {
+            htmlPath = "/resell/privacy-policy/index.html";
+          } else if (rest.startsWith("resell/terms-and-conditions")) {
+            htmlPath = "/resell/terms-and-conditions/index.html";
+          } else if (rest.startsWith("resell")) {
+            htmlPath = "/resell/index.html";
+          } else if (rest.startsWith("privacy-policy")) {
+            htmlPath = "/privacy-policy/index.html";
+          } else if (rest.startsWith("terms-and-conditions")) {
+            htmlPath = "/terms-and-conditions/index.html";
+          }
+
+          if (htmlPath) {
+            req.url = `${htmlPath}?__lang=${lang}${search ? `&${search}` : ""}`;
+          }
         }
 
         next();
@@ -149,8 +225,6 @@ function i18nPages(): Plugin {
     },
 
     transformIndexHtml(html, ctx) {
-      // Only translate on the dev server.
-      // During build we keep placeholders and render each locale in closeBundle().
       if (!(ctx as { server?: unknown }).server) {
         return html;
       }
@@ -159,37 +233,86 @@ function i18nPages(): Plugin {
       const lang = resolveLangFromUrl(url);
       const locales = loadLocales();
       const translations = locales[lang] || locales[defaultLang];
-      return applyTranslations(html, translations, lang);
+      let result = applyTranslations(html, translations, locales[defaultLang], lang);
+
+      const pathname = String(url).split("?")[0];
+      const isGiveawayRoute =
+        /^\/[a-z]{2}\/giveaway(?:\/|$)/i.test(pathname) ||
+        /^\/giveaway(?:\/|$)/i.test(pathname);
+
+      if (isGiveawayRoute) {
+        result = result
+          .replace(/(?:\.\.\/)+assets\//g, "/assets/")
+          .replace(/\.\/assets\//g, "/assets/");
+      }
+
+      return result;
     },
 
     closeBundle() {
-      const indexPath = path.join(outDir, "index.html");
+      if (!fs.existsSync(localesDir)) return;
 
-      if (!fs.existsSync(indexPath) || !fs.existsSync(localesDir)) {
-        return;
-      }
-
-      const baseHtml = fs.readFileSync(indexPath, "utf-8");
+      const translatablePages = [
+        "index.html",
+        path.join("giveaway", "index.html"),
+        path.join("privacy-policy", "index.html"),
+        path.join("terms-and-conditions", "index.html"),
+        path.join("resell", "index.html"),
+        path.join("resell", "privacy-policy", "index.html"),
+        path.join("resell", "terms-and-conditions", "index.html"),
+      ];
       const locales = loadLocales();
 
-      for (const [lang, translations] of Object.entries(locales)) {
-        const translatedHtml = applyTranslations(baseHtml, translations, lang);
-        const isDefaultLang = lang === defaultLang;
-        const targets = isDefaultLang
-          ? [path.join(outDir, "index.html"), path.join(outDir, lang, "index.html")]
-          : [path.join(outDir, lang, "index.html")];
+      for (const pageRelPath of translatablePages) {
+        const distBasePath = path.join(outDir, pageRelPath);
+        const sourceBasePath = path.resolve(rootDir, pageRelPath);
+        const basePath = fs.existsSync(distBasePath) ? distBasePath : sourceBasePath;
+        if (!fs.existsSync(basePath)) continue;
 
-        for (const target of targets) {
-          const dir = path.dirname(target);
-          if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, { recursive: true });
+        const baseHtml = fs.readFileSync(basePath, "utf-8");
+        const fallbackTranslations = locales[defaultLang];
+        const baseDir = path.dirname(pageRelPath);
+        const baseDirDepth = baseDir === "."
+          ? 0
+          : baseDir.split(path.sep).filter(Boolean).length;
+
+        for (const [lang, translations] of Object.entries(locales)) {
+          const result = applyTranslations(baseHtml, translations, fallbackTranslations, lang);
+          const isDefaultLang = lang === defaultLang;
+
+          const localeTargetPath = path.join(outDir, lang, pageRelPath);
+          const targets = isDefaultLang
+            ? [path.join(outDir, pageRelPath), localeTargetPath]
+            : [localeTargetPath];
+
+          for (const target of targets) {
+            const targetRelPath = path.relative(outDir, target);
+            const targetDir = path.dirname(targetRelPath);
+            const targetDirDepth = targetDir === "."
+              ? 0
+              : targetDir.split(path.sep).filter(Boolean).length;
+            const assetShift = targetDirDepth - baseDirDepth;
+
+            let finalHtml = result;
+            if (assetShift > 0) {
+              const prefix = "../".repeat(assetShift);
+              finalHtml = finalHtml.replace(
+                /((?:\.\.\/)+assets\/)/g,
+                prefix + "$1",
+              );
+            }
+
+            const shouldRootAssetUrls = pageRelPath !== path.join("resell", "index.html");
+            if (shouldRootAssetUrls) {
+              finalHtml = finalHtml
+                .replace(/(?:\.\.\/)+assets\//g, "/assets/")
+                .replace(/\.\/assets\//g, "/assets/");
+            }
+
+            const dir = path.dirname(target);
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+            fs.writeFileSync(target, finalHtml, "utf-8");
           }
-
-          const html = target === path.join(outDir, "index.html")
-            ? translatedHtml
-            : rewriteLocalizedAssetPaths(translatedHtml);
-
-          fs.writeFileSync(target, html, "utf-8");
         }
       }
     },
@@ -197,19 +320,21 @@ function i18nPages(): Plugin {
 }
 
 export default defineConfig({
-	base: "",
-	server: {
-		port: 3000,
-		open: false,
-	},
-	css: {
-		transformer: "lightningcss",
-		lightningcss: {
-			targets: browserslistToTargets(browserslist(">= 0.25%")),
-		},
-	},
-    plugins: [i18nPages(), copyStaticLandingPages(["giveaway", "resell"])],
-	build: {
-		cssMinify: "lightningcss",
-	},
+  base: "",
+  envPrefix: ["VITE_", "NEXT_PUBLIC_"],
+  server: {
+    port: 3000,
+    open: false,
+  },
+  css: {
+    transformer: "lightningcss",
+    lightningcss: {
+      targets: browserslistToTargets(browserslist(">= 0.25%")),
+    },
+  },
+  plugins: [i18nPages(), copyStaticLandingPages(["giveaway", "resell"])],
+  build: {
+    emptyOutDir: true,
+    cssMinify: "lightningcss",
+  },
 });

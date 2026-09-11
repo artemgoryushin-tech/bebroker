@@ -19,7 +19,7 @@
   <title>{{head_title}}</title>
   <meta name="description" content="{{head_meta_description}}" />
   <meta name="theme-color" content="#0c111a" />
-  <link rel="shortcut icon" type="image/x-icon" href="./assets/static/favicon.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
@@ -38,6 +38,8 @@
   <meta name="twitter:title" content="{{seo_twitter_title}}" />
   <meta name="twitter:description" content="{{seo_twitter_description}}" />
   <meta name="twitter:image" content="%VITE_BASE_URL%/assets/static/og-image.png" />
+
+
 </head>
 
 <body>
@@ -45,19 +47,48 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THX5RW6B"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+    <!-- Roistat Counter Start -->
+    <script>
+    (function(w, d, s, h, id) {
+        w.roistatProjectId = id; w.roistatHost = h; w.roistatPage = d.location.href; w.roistatReferrer = d.referrer;
+        var p = d.location.protocol == "https:" ? "https://" : "http://";
+        var u = /^.*roistat_visit=[^;]+(.*)?$/.test(d.cookie) ? "/dist/module.js" : "/api/site/1.0/"+id+"/init?referrer="+encodeURIComponent(d.location.href);
+        var js = d.createElement(s); js.charset="UTF-8"; js.async = 1; js.src = p+h+u; var js2 = d.getElementsByTagName(s)[0]; js2.parentNode.insertBefore(js, js2);
+    })(window, document, 'script', 'cloud.roistat.com', '1ec74ef9b67f65e8aaec7eb4ac4d541a');
+    </script>
+    <!-- Roistat Counter End -->
 
   <header class="topbar">
     <div class="container topbar__inner">
       <img class="logo" src="./assets/resource/lp/light-brokerage/bebroker-logo.svg" alt="BeBroker" />
 
-      <nav class="nav" aria-label="Sections">
+      <nav class="nav" aria-label="{{common_sections_label}}">
         <a href="#benefits">{{nav_benefits}}</a>
         <a href="#features">{{nav_features}}</a>
         <a href="#pricing">{{nav_pricing}}</a>
         <a href="#faq">{{nav_faq}}</a>
       </nav>
 
-      <a class="btn btn--primary btn--sm" href="#contact" data-open-modal>{{nav_request_demo}}</a>
+      <div class="topbar__actions">
+        <details class="language-menu">
+          <summary class="translate-action" aria-label="{{common_choose_language}}" title="{{common_choose_language}}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm6.7 8h-3.1a14.6 14.6 0 0 0-1.1-5 7.04 7.04 0 0 1 4.2 5ZM12 5.1c.6.9 1.3 2.8 1.5 5.9h-3c.2-3.1.9-5 1.5-5.9ZM5.3 13h3.1c.1 1.9.5 3.6 1.1 5a7.04 7.04 0 0 1-4.2-5Zm3.1-2H5.3a7.04 7.04 0 0 1 4.2-5 14.6 14.6 0 0 0-1.1 5Zm3.6 7.9c-.6-.9-1.3-2.8-1.5-5.9h3c-.2 3.1-.9 5-1.5 5.9Zm1.9-.9c.6-1.4 1-3.1 1.1-5h3.1a7.04 7.04 0 0 1-4.2 5Z"/>
+            </svg>
+          </summary>
+          <div class="language-menu__dropdown" role="menu" aria-label="{{common_available_languages}}">
+            <a href="https://bebroker.io" role="menuitem">English <span class="language-menu__code">EN</span></a>
+            <a href="https://bebroker.io/br" role="menuitem">Português BR <span class="language-menu__code">BR</span></a>
+            <a href="https://bebroker.io/es" role="menuitem">Español <span class="language-menu__code">ES</span></a>
+            <a href="https://bebroker.io/th" role="menuitem">ไทย <span class="language-menu__code">TH</span></a>
+            <a href="https://bebroker.io/pt" role="menuitem">Português <span class="language-menu__code">PT</span></a>
+            <a href="https://bebroker.io/id" role="menuitem">Bahasa Indonesia <span class="language-menu__code">ID</span></a>
+            <a href="https://bebroker.io/ms" role="menuitem">Bahasa Melayu <span class="language-menu__code">MS</span></a>
+            <a href="https://bebroker.io/tl" role="menuitem">Tagalog <span class="language-menu__code">TL</span></a>
+          </div>
+        </details>
+        <a class="btn btn--primary btn--sm" href="#contact" data-open-modal>{{nav_request_demo}}</a>
+      </div>
     </div>
   </header>
 
@@ -221,7 +252,7 @@
             <h3 class="feat-bento__title">{{features_clean_design_title}}</h3>
             <p class="feat-bento__text">{{features_clean_design_text}}</p>
             <div class="feat-bento__phone">
-              <img src="./assets/resource/lp/light-brokerage/iphone-17-pro-max.svg" alt="Trading platform on mobile"
+              <img src="./assets/resource/lp/light-brokerage/iphone-17-pro-max.svg" alt="{{common_mobile_platform_alt}}"
                    loading="lazy" decoding="async" />
             </div>
           </article>
@@ -304,7 +335,7 @@
             </div>
             <div class="feat-bento__screen">
               <img src="./assets/resource/lp/light-brokerage/group-59596.svg"
-                alt="Trading platform on desktop and tablet" loading="lazy" decoding="async" />
+                alt="{{common_desktop_platform_alt}}" loading="lazy" decoding="async" />
             </div>
           </article>
         </div>
@@ -596,28 +627,42 @@
 
             <div class="form-row">
               <div class="field">
-                <label for="phone">{{contact_label_phone}}</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="{{contact_placeholder_phone}}" required />
+                <label for="phone-local">{{contact_label_phone}}</label>
+                <div class="phone-control" data-phone-picker>
+                  <div class="phone-code" data-phone-code>
+                    <button class="phone-code__button" type="button" data-phone-toggle aria-haspopup="listbox" aria-expanded="false">
+                      <span class="phone-code__flag" data-phone-flag aria-hidden="true">🇺🇸</span>
+                      <span data-phone-dial>+1</span>
+                      <svg class="phone-code__chevron" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill="currentColor" d="M5.5 7.5 10 12l4.5-4.5 1.1 1.1-5.6 5.6-5.6-5.6 1.1-1.1Z"/>
+                      </svg>
+                    </button>
+                    <div class="phone-code__menu" data-phone-menu role="listbox" aria-label="Country calling code"></div>
+                  </div>
+                  <input id="phone-local" name="phone_local" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="{{contact_placeholder_phone}}" required data-phone-input />
+                  <input id="phone" name="phone" type="hidden" data-phone-full />
+                  <input name="phone_country" type="hidden" data-phone-country />
+                </div>
                 <span data-error-message></span>
               </div>
               <div class="field">
                 <label for="messenger">{{contact_label_messenger}}</label>
-                <input id="messenger" name="tg" type="text" placeholder="{{contact_placeholder_messenger}}" />
+                <input id="messenger" name="tg" type="text" placeholder="{{contact_placeholder_messenger}}" required />
                 <span data-error-message></span>
               </div>
             </div>
 
             <div class="field">
               <label for="current-business">{{contact_label_current_business}}</label>
-              <input id="current-business" name="company_name" type="text"
-                placeholder="{{contact_placeholder_current_business}}" />
+              <input id="current-business" name="current_business" type="text"
+                placeholder="{{contact_placeholder_current_business}}" required />
               <span data-error-message></span>
             </div>
 
             <div class="field">
               <label for="why-launch">{{contact_label_why_launch}}</label>
-              <input id="why-launch" name="short_bio" type="text"
-                placeholder="{{contact_placeholder_why_launch}}" />
+              <input id="why-launch" name="why_launch" type="text"
+                placeholder="{{contact_placeholder_why_launch}}" required />
               <span data-error-message></span>
             </div>
 
@@ -693,7 +738,7 @@
 
             <div class="form-grid__form-message form-message">
               <div class="form-message__container _error">
-                <button class="form-message__close" type="button" data-message-btn aria-label="Close">
+                <button class="form-message__close" type="button" data-message-btn aria-label="{{common_close}}">
                   &times;
                 </button>
 
@@ -711,7 +756,7 @@
               </div>
 
               <div class="form-message__container _success">
-                <button class="form-message__close" type="button" data-message-btn aria-label="Close">
+                <button class="form-message__close" type="button" data-message-btn aria-label="{{common_close}}">
                   &times;
                 </button>
 
@@ -739,8 +784,8 @@
         <img class="footer__logo" src="./assets/resource/lp/light-brokerage/bebroker-logo-white.svg" alt="BeBroker"
           width="148" height="32" />
         <nav class="footer__links">
-          <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">{{footer_privacy}}</a>
-          <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">{{footer_terms}}</a>
+          <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">{{footer_privacy}}</a>
+          <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer">{{footer_terms}}</a>
         </nav>
         <p class="footer__copy">{{footer_copy}}</p>
       </div>
@@ -750,7 +795,7 @@
   <div class="modal" id="request-modal" aria-hidden="true">
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
-      <button class="modal__close" type="button" data-close-modal aria-label="Close form">
+      <button class="modal__close" type="button" data-close-modal aria-label="{{common_close_form}}">
         &times;
       </button>
 
@@ -776,28 +821,42 @@
           </div>
 
           <div class="field">
-            <label for="modal-phone">{{modal_label_phone}}</label>
-            <input id="modal-phone" name="phone" type="tel" autocomplete="tel" placeholder="{{modal_placeholder_phone}}" required />
+            <label for="modal-phone-local">{{modal_label_phone}}</label>
+            <div class="phone-control" data-phone-picker>
+              <div class="phone-code" data-phone-code>
+                <button class="phone-code__button" type="button" data-phone-toggle aria-haspopup="listbox" aria-expanded="false">
+                  <span class="phone-code__flag" data-phone-flag aria-hidden="true">🇺🇸</span>
+                  <span data-phone-dial>+1</span>
+                  <svg class="phone-code__chevron" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill="currentColor" d="M5.5 7.5 10 12l4.5-4.5 1.1 1.1-5.6 5.6-5.6-5.6 1.1-1.1Z"/>
+                  </svg>
+                </button>
+                <div class="phone-code__menu" data-phone-menu role="listbox" aria-label="Country calling code"></div>
+              </div>
+              <input id="modal-phone-local" name="phone_local" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="{{modal_placeholder_phone}}" required data-phone-input />
+              <input id="modal-phone" name="phone" type="hidden" data-phone-full />
+              <input name="phone_country" type="hidden" data-phone-country />
+            </div>
             <span data-error-message></span>
           </div>
 
           <div class="field">
             <label for="modal-messenger">{{modal_label_messenger}}</label>
-            <input id="modal-messenger" name="tg" type="text" placeholder="{{modal_placeholder_messenger}}" />
+            <input id="modal-messenger" name="tg" type="text" placeholder="{{modal_placeholder_messenger}}" required />
             <span data-error-message></span>
           </div>
 
           <div class="field">
             <label for="modal-current-business">{{modal_label_current_business}}</label>
-            <input id="modal-current-business" name="company_name" type="text"
-              placeholder="{{modal_placeholder_current_business}}" />
+            <input id="modal-current-business" name="current_business" type="text"
+              placeholder="{{modal_placeholder_current_business}}" required />
             <span data-error-message></span>
           </div>
 
           <div class="field">
             <label for="modal-why-launch">{{modal_label_why_launch}}</label>
-            <input id="modal-why-launch" name="short_bio" type="text"
-              placeholder="{{modal_placeholder_why_launch}}" />
+            <input id="modal-why-launch" name="why_launch" type="text"
+              placeholder="{{modal_placeholder_why_launch}}" required />
             <span data-error-message></span>
           </div>
 
