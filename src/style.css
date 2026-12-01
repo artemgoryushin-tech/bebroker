@@ -2977,3 +2977,13 @@ body.modal-open {
 		animation: none;
 	}
 }
+.recaptcha-field {
+	margin: 16px 0;
+}
+
+.recaptcha-field [data-recaptcha-error] {
+	display: block;
+	margin-top: 8px;
+	color: #c62828;
+	font-size: 14px;
+}

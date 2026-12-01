@@ -321,6 +321,7 @@ function i18nPages(): Plugin {
 
 export default defineConfig({
   root: path.resolve(process.cwd(), "src"),
+  envDir: process.cwd(),
   base: "",
   envPrefix: ["VITE_", "NEXT_PUBLIC_"],
   publicDir: path.resolve(process.cwd(), "public"),
