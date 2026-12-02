@@ -1,6 +1,7 @@
 import "./style.css";
 import "./event.css";
 import { formService, type SubmitData } from "./api/form.service";
+import { getRecaptchaToken, initRecaptcha, resetRecaptcha } from "./api/recaptcha";
 import { trackLeadSubmit } from "./analytics";
 import { setupPhonePickers } from "./phone-picker";
 import { getCookieByName } from "./utils/cookie";
@@ -17,6 +18,7 @@ const menuLinks = document.querySelectorAll<HTMLAnchorElement>("[data-menu-link]
 const applyOpenButtons = document.querySelectorAll<HTMLButtonElement>("[data-apply-open]");
 const applyClose = document.querySelector<HTMLButtonElement>("[data-apply-close]");
 const applyForm = document.querySelector<HTMLFormElement>(".event-apply-form");
+if (applyForm) void initRecaptcha(applyForm);
 const applyFormStatus = document.querySelector<HTMLElement>("[data-event-form-status]");
 const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
 const revealElements = document.querySelectorAll<HTMLElement>(".reveal");
@@ -118,9 +120,12 @@ applyForm?.addEventListener("submit", async (event) => {
 	event.preventDefault();
 
 	if (!applyForm.reportValidity()) return;
+	const token = getRecaptchaToken(applyForm);
+	if (!token) return;
 
 	const submitButton = applyForm.querySelector<HTMLButtonElement>('[type="submit"]');
 	const payload = buildEventLeadPayload(applyForm);
+	payload["g-recaptcha-response"] = token;
 
 	try {
 		applyForm.classList.add("is-loading");
@@ -145,6 +150,7 @@ applyForm?.addEventListener("submit", async (event) => {
 		console.error("Event form submit error", error);
 		setApplyFormStatus("Could not send the application. Please try again.", "error");
 	} finally {
+		resetRecaptcha(applyForm);
 		applyForm.classList.remove("is-loading");
 		submitButton?.removeAttribute("disabled");
 	}

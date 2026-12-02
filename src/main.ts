@@ -7,6 +7,7 @@ import {
 	type SubmitFormCallback,
 } from "./api/submitForm";
 import { trackLeadSubmit } from "./analytics";
+import { initRecaptcha } from "./api/recaptcha";
 import {getCookieByName} from "./utils/cookie.ts";
 import { setupPhonePickers } from "./phone-picker";
 
@@ -21,6 +22,8 @@ const modalCloseButtons = modal ? modal.querySelectorAll<HTMLElement>("[data-clo
 const modalForm = document.querySelector<HTMLFormElement>("[data-form='modal-form']");
 const modalFormWrap = modal?.querySelector<HTMLElement>("[data-modal-form-wrap]");
 const conversionForm = document.querySelector<HTMLFormElement>("[data-form='conversion-form']");
+if (modalForm) void initRecaptcha(modalForm);
+if (conversionForm) void initRecaptcha(conversionForm);
 const heroFloating = document.querySelector<HTMLElement>(".hero__floating");
 
 const reduceMotion: boolean = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,4 +1,5 @@
 import { formService, type SubmitErrorValidation, type SubmitData } from "./form.service";
+import { getRecaptchaToken, resetRecaptcha } from "./recaptcha";
 
 function addValidationInputErrors(errors: SubmitErrorValidation["errors"], form: HTMLFormElement): void {
 	Object.entries(errors).forEach(([key, message]) => {
@@ -70,12 +71,18 @@ export async function submitForm(
 	const form = event.target as HTMLFormElement;
 
 	try {
+		const token = getRecaptchaToken(form);
+		if (!token) {
+			callback.validationErrors?.();
+			return;
+		}
 		const formData = new FormData(form);
 		Object.entries(addData).forEach(([key, value]) => {
 			formData.append(key, value);
 		});
 		const data: SubmitData = {
 			...Object.fromEntries(formData.entries()),
+			"g-recaptcha-response": token,
 			activeCampaignDisable: true,
 		};
 		const response = await formService.submit(data);
@@ -96,6 +103,7 @@ export async function submitForm(
 		console.error("Error", error);
 		callback.error?.();
 	} finally {
+		resetRecaptcha(form);
 		callback.finally?.();
 	}
 }
