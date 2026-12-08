@@ -4,7 +4,6 @@ import { formService, type SubmitData } from "./api/form.service";
 import { getRecaptchaToken, initRecaptcha, resetRecaptcha } from "./api/recaptcha";
 import { trackLeadSubmit } from "./analytics";
 import { setupPhonePickers } from "./phone-picker";
-import { getCookieByName } from "./utils/cookie";
 
 const body = document.body;
 const header = document.querySelector<HTMLElement>("[data-event-header]");
@@ -56,9 +55,6 @@ const getStoredAttribution = (): Record<string, string> => {
 	data.lang = document.documentElement.lang || window.navigator.language || "en";
 	data.landing_url = `${currentUrl.host}${currentUrl.pathname}`;
 	data.referrer = document.referrer || data.landing_url;
-
-	const roistatId = getCookieByName("roistat_visit", document.cookie);
-	if (roistatId) data.roistat_id = roistatId;
 
 	return data;
 };

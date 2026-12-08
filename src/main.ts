@@ -8,7 +8,6 @@ import {
 } from "./api/submitForm";
 import { trackLeadSubmit } from "./analytics";
 import { initRecaptcha } from "./api/recaptcha";
-import {getCookieByName} from "./utils/cookie.ts";
 import { setupPhonePickers } from "./phone-picker";
 
 // Типизация DOM-элементов с использованием Generic-типов
@@ -243,9 +242,6 @@ const collectUtm = (): Record<string, string> => {
 
 	const url = new URL(window.location.href);
 	utm.landing_url = utm.referrer = url.host + url.pathname;
-
-	const roistatId = getCookieByName('roistat_visit', document.cookie);
-	if (roistatId) utm.roistat_id = roistatId;
 
 	return utm;
 }
